@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1d3a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>一秒變身聖誕小精靈</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Attract -->
+    <section id="screen-attract" class="screen active">
+      <div class="snow-bg" aria-hidden="true"></div>
+      <div class="card hero">
+        <p class="eyebrow">嘉年華攤位</p>
+        <h1>一秒變身<br/>聖誕小精靈</h1>
+        <p class="sub">揀造型 → 對住鏡頭 → 做表情出特效 → 影相蓋印換禮物</p>
+        <button id="btn-start" class="btn primary big" type="button">開始玩</button>
+        <p class="hint">相機只喺呢部 iPad 處理，唔會上傳面孔</p>
+      </div>
+    </section>
+
+    <!-- Pick look -->
+    <section id="screen-pick" class="screen">
+      <div class="card">
+        <h2>揀一個造型</h2>
+        <div class="look-grid" role="list">
+          <button class="look-btn" data-look="santa" type="button">🎅<span>聖誕老人</span></button>
+          <button class="look-btn" data-look="reindeer" type="button">🦌<span>鹿鹿</span></button>
+          <button class="look-btn" data-look="snowman" type="button">⛄<span>雪人</span></button>
+          <button class="look-btn" data-look="elf" type="button">🧝<span>聖誕小精靈</span></button>
+        </div>
+        <button id="btn-pick-back" class="btn ghost" type="button">返回</button>
+      </div>
+    </section>
+
+    <!-- Camera booth -->
+    <section id="screen-booth" class="screen">
+      <div class="booth-wrap">
+        <div class="stage" id="stage">
+          <video id="video" playsinline autoplay muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <canvas id="fx" aria-hidden="true"></canvas>
+          <div id="status-pill" class="pill">準備相機…</div>
+        </div>
+        <div class="booth-bar">
+          <button id="btn-fx" class="btn accent" type="button">✨ 特效</button>
+          <button id="btn-shutter" class="btn shutter" type="button" aria-label="影相">📸</button>
+          <button id="btn-change" class="btn ghost" type="button">換造型</button>
+        </div>
+        <p class="hint bar-hint">張開嘴會下雪／放煙花；舉手偵測唔穩時請撳「特效」</p>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="screen-result" class="screen">
+      <div class="card result-card">
+        <h2>完成！可以蓋印換禮物</h2>
+        <img id="result-img" alt="影相結果" />
+        <div class="row">
+          <a id="btn-save" class="btn primary" download="xmas-elf.png">儲存相片</a>
+          <button id="btn-next" class="btn accent big" type="button">下一位</button>
+        </div>
+        <p class="hint">家長可用手機翻拍畫面，或由職員 AirDrop／WhatsApp 傳送已儲存嘅相</p>
+      </div>
+    </section>
+
+    <!-- Error toast -->
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
